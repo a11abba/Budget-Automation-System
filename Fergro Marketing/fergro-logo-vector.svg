@@ -1,0 +1,51 @@
+<svg width="1500" height="620" viewBox="0 0 1500 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGradient" x1="70" y1="80" x2="250" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47648F"/>
+      <stop offset="1" stop-color="#243B60"/>
+    </linearGradient>
+    <linearGradient id="goldGradient" x1="118" y1="170" x2="290" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8D54F"/>
+      <stop offset="1" stop-color="#D6A032"/>
+    </linearGradient>
+    <linearGradient id="bronzeGradient" x1="155" y1="330" x2="300" y2="485" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D19757"/>
+      <stop offset="1" stop-color="#88512D"/>
+    </linearGradient>
+    <style>
+      .brand {
+        font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+        font-size: 150px;
+        font-weight: 700;
+        letter-spacing: -2px;
+        fill: #F1EEE5;
+      }
+      .subbrand {
+        font-family: "Montserrat", "Arial", sans-serif;
+        font-size: 54px;
+        font-weight: 700;
+        letter-spacing: 10px;
+        fill: #E2C96C;
+      }
+      .accent-line {
+        stroke: #E2C96C;
+        stroke-width: 5;
+        stroke-linecap: round;
+        opacity: 0.95;
+      }
+    </style>
+  </defs>
+
+  <g transform="translate(10 16)">
+    <path d="M60 323V175L228 60V228L184 259V149L108 202V356L60 389V323Z" fill="url(#blueGradient)"/>
+    <path d="M110 243L185 191L277 229V286L224 323V271L156 319V437L110 469V243Z" fill="url(#goldGradient)"/>
+    <path d="M156 375L224 328L287 364L156 455V375Z" fill="url(#bronzeGradient)"/>
+    <path d="M180 239L244 239V272H214V294L180 317V239Z" fill="#18211E"/>
+  </g>
+
+  <text x="340" y="265" class="brand">Fergro</text>
+
+  <line x1="342" y1="350" x2="404" y2="350" class="accent-line"/>
+  <text x="430" y="376" class="subbrand">MARKETING</text>
+  <line x1="958" y1="350" x2="1020" y2="350" class="accent-line"/>
+</svg>

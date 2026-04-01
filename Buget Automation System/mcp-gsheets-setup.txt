@@ -1,0 +1,12 @@
+1. Create or select a Google Cloud project.
+2. Enable the Google Sheets API.
+3. Create a Service Account and generate a JSON key.
+4. Share the target Google Sheet with the Service Account email as Editor.
+5. Copy the contents of mcp-gsheets-codex-config.toml into C:\Users\aline alvaro\.codex\config.toml.
+6. Replace the placeholder project id and JSON path.
+7. Restart Codex.
+
+Notes:
+- Node.js LTS is already installed on this machine.
+- The MCP package reaches the authentication stage successfully.
+- Without the JSON key, the server will fail to start, so I did not activate it yet in the live Codex config.

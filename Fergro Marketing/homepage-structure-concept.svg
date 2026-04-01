@@ -1,0 +1,168 @@
+<svg width="1440" height="4200" viewBox="0 0 1440 4200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050505"/>
+      <stop offset="0.55" stop-color="#0B1D35"/>
+      <stop offset="1" stop-color="#2E2017"/>
+    </linearGradient>
+    <linearGradient id="sectionDark" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#101010"/>
+      <stop offset="1" stop-color="#161616"/>
+    </linearGradient>
+    <linearGradient id="sectionBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0D1B2A"/>
+      <stop offset="1" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="sectionLeather" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2B1F1A"/>
+      <stop offset="1" stop-color="#140F0D"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .title { font: 700 50px 'Georgia', serif; letter-spacing: 1px; fill: #F6F1E8; }
+      .sectionTitle { font: 700 38px 'Georgia', serif; letter-spacing: 0.8px; fill: #D0A24A; }
+      .eyebrow { font: 600 14px 'Arial', sans-serif; letter-spacing: 5px; text-transform: uppercase; fill: #D0A24A; }
+      .nav { font: 600 15px 'Arial', sans-serif; letter-spacing: 2px; fill: #F6F1E8; }
+      .body { font: 400 21px 'Arial', sans-serif; line-height: 1.5; fill: #E9E5DD; }
+      .small { font: 400 16px 'Arial', sans-serif; fill: #C8C2B7; }
+      .cardTitle { font: 700 24px 'Arial', sans-serif; fill: #F6F1E8; }
+      .cardText { font: 400 16px 'Arial', sans-serif; fill: #D8D2C6; }
+      .buttonText { font: 700 16px 'Arial', sans-serif; letter-spacing: 1.4px; fill: #111111; }
+      .buttonGhost { font: 700 16px 'Arial', sans-serif; letter-spacing: 1.4px; fill: #F6F1E8; }
+      .label { font: 700 13px 'Arial', sans-serif; letter-spacing: 2px; text-transform: uppercase; fill: #D0A24A; }
+      .wire { stroke: #D0A24A; stroke-opacity: 0.55; stroke-width: 2; stroke-dasharray: 10 10; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="4200" fill="#0B0B0B"/>
+
+  <rect x="40" y="32" width="1360" height="84" rx="18" fill="#090909" stroke="#7B5A28" stroke-width="1.5"/>
+  <rect x="74" y="54" width="180" height="40" rx="10" fill="#111111" stroke="#D0A24A" stroke-width="1.2"/>
+  <text x="100" y="80" class="nav">LOGO / MARCA</text>
+  <text x="850" y="80" class="nav">HOME</text>
+  <text x="944" y="80" class="nav">ABOUT</text>
+  <text x="1055" y="80" class="nav">SERVICES</text>
+  <text x="1190" y="80" class="nav">PORTFOLIO</text>
+  <text x="1320" y="80" class="nav" text-anchor="end">CONTACT</text>
+
+  <rect x="40" y="140" width="1360" height="860" rx="30" fill="url(#heroBg)"/>
+  <circle cx="1100" cy="280" r="190" fill="#D0A24A" fill-opacity="0.08"/>
+  <circle cx="1220" cy="440" r="260" fill="#FFFFFF" fill-opacity="0.04"/>
+  <circle cx="180" cy="850" r="200" fill="#D0A24A" fill-opacity="0.05"/>
+  <text x="100" y="230" class="eyebrow">Hero Slide</text>
+  <text x="100" y="320" class="title">Marketing, dados, design e automacao</text>
+  <text x="100" y="380" class="title">para empresas que querem crescer</text>
+  <text x="100" y="470" class="body">Site com cara premium, menu em ancoras e uma abertura forte para posicionar</text>
+  <text x="100" y="505" class="body">Alvaro Luiz Ferreira Filho como parceiro estrategico em marketing digital.</text>
+  <rect x="100" y="575" width="220" height="58" rx="29" fill="#D0A24A"/>
+  <text x="210" y="611" class="buttonText" text-anchor="middle">FALAR NO WHATSAPP</text>
+  <rect x="340" y="575" width="185" height="58" rx="29" fill="none" stroke="#F6F1E8" stroke-width="1.5"/>
+  <text x="432" y="611" class="buttonGhost" text-anchor="middle">VER SERVICOS</text>
+
+  <rect x="820" y="220" width="500" height="610" rx="28" fill="#0D0F13" stroke="#7B5A28" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="860" y="280" class="label">Slide visual</text>
+  <rect x="860" y="315" width="420" height="260" rx="18" fill="#1B2431" stroke="#D0A24A" stroke-opacity="0.6"/>
+  <text x="1070" y="448" class="small" text-anchor="middle">Area da sua imagem principal</text>
+  <text x="1070" y="475" class="small" text-anchor="middle">foto + logo + frase de impacto</text>
+  <rect x="860" y="610" width="130" height="10" rx="5" fill="#D0A24A"/>
+  <rect x="1008" y="610" width="44" height="10" rx="5" fill="#4D5C70"/>
+  <rect x="1070" y="610" width="44" height="10" rx="5" fill="#4D5C70"/>
+  <rect x="860" y="660" width="420" height="120" rx="16" fill="#14181F"/>
+  <text x="890" y="705" class="cardTitle">Destaques rapidos</text>
+  <text x="890" y="742" class="cardText">Gestao de marketing</text>
+  <text x="1070" y="742" class="cardText">Automacao e IA</text>
+  <text x="890" y="772" class="cardText">Web design</text>
+  <text x="1070" y="772" class="cardText">Analise de dados</text>
+
+  <text x="70" y="1015" class="small">Direcao visual: luxo contemporaneo, contraste forte, detalhes dourados e blocos com textura sofisticada.</text>
+
+  <rect x="40" y="1040" width="1360" height="780" rx="30" fill="url(#sectionDark)"/>
+  <text x="100" y="1130" class="eyebrow">About</text>
+  <text x="100" y="1190" class="sectionTitle">Apresentacao com carrossel</text>
+  <text x="100" y="1250" class="body">Uma secao para contar sua historia, autoridade e forma de trabalho.</text>
+  <text x="100" y="1285" class="body">Ao lado, um carrossel com 3 blocos: perfil, metodo e resultados.</text>
+
+  <rect x="100" y="1360" width="500" height="340" rx="24" fill="#141414" stroke="#7B5A28"/>
+  <text x="140" y="1425" class="label">Texto institucional</text>
+  <text x="140" y="1488" class="cardTitle">Alvaro Luiz Ferreira Filho</text>
+  <text x="140" y="1532" class="cardText">Gestor de Marketing, analista de dados, estrategista de planejamento,</text>
+  <text x="140" y="1560" class="cardText">web designer e assistente virtual para empresas.</text>
+  <text x="140" y="1616" class="cardText">Foco em criar sistemas, ferramentas, automacoes e experiencias</text>
+  <text x="140" y="1644" class="cardText">digitais com inteligencia artificial para resolver necessidades reais.</text>
+
+  <rect x="680" y="1320" width="620" height="420" rx="28" fill="#0F1620" stroke="#D0A24A" stroke-opacity="0.6"/>
+  <text x="730" y="1385" class="label">Carousel cards</text>
+  <rect x="730" y="1425" width="160" height="240" rx="20" fill="#1A2230"/>
+  <rect x="910" y="1425" width="160" height="240" rx="20" fill="#2A201A"/>
+  <rect x="1090" y="1425" width="160" height="240" rx="20" fill="#171717"/>
+  <text x="810" y="1485" class="cardTitle" text-anchor="middle">Perfil</text>
+  <text x="990" y="1485" class="cardTitle" text-anchor="middle">Metodo</text>
+  <text x="1170" y="1485" class="cardTitle" text-anchor="middle">Resultados</text>
+  <text x="810" y="1535" class="cardText" text-anchor="middle">Visao estrategica</text>
+  <text x="990" y="1535" class="cardText" text-anchor="middle">Planejamento + execucao</text>
+  <text x="1170" y="1535" class="cardText" text-anchor="middle">Crescimento orientado</text>
+  <text x="810" y="1563" class="cardText" text-anchor="middle">multidisciplinar</text>
+  <text x="990" y="1563" class="cardText" text-anchor="middle">com dados e automacao</text>
+  <text x="1170" y="1563" class="cardText" text-anchor="middle">por processos</text>
+  <circle cx="935" cy="1698" r="6" fill="#D0A24A"/>
+  <circle cx="965" cy="1698" r="6" fill="#5B6471"/>
+  <circle cx="995" cy="1698" r="6" fill="#5B6471"/>
+
+  <rect x="40" y="1860" width="1360" height="760" rx="30" fill="url(#sectionBlue)"/>
+  <text x="100" y="1950" class="eyebrow">Services</text>
+  <text x="100" y="2010" class="sectionTitle">Blocos de servico com foco em conversao</text>
+  <rect x="100" y="2105" width="280" height="360" rx="22" fill="#101722" stroke="#35517A"/>
+  <rect x="400" y="2105" width="280" height="360" rx="22" fill="#171310" stroke="#7B5A28"/>
+  <rect x="700" y="2105" width="280" height="360" rx="22" fill="#121212" stroke="#D0A24A" stroke-opacity="0.55"/>
+  <rect x="1000" y="2105" width="280" height="360" rx="22" fill="#201813" stroke="#8B6B4B"/>
+  <text x="140" y="2175" class="cardTitle">Gestao de Marketing</text>
+  <text x="140" y="2220" class="cardText">Planejamento, campanhas, posicionamento</text>
+  <text x="140" y="2248" class="cardText">e acompanhamento de performance.</text>
+  <text x="440" y="2175" class="cardTitle">Analise de Dados</text>
+  <text x="440" y="2220" class="cardText">Indicadores, dashboards e leitura</text>
+  <text x="440" y="2248" class="cardText">estrategica para tomada de decisao.</text>
+  <text x="740" y="2175" class="cardTitle">Web Design</text>
+  <text x="740" y="2220" class="cardText">Sites institucionais e landing pages</text>
+  <text x="740" y="2248" class="cardText">com visual premium e estrutura clara.</text>
+  <text x="1040" y="2175" class="cardTitle">Automacao e IA</text>
+  <text x="1040" y="2220" class="cardText">Ferramentas, fluxos e sistemas sob medida</text>
+  <text x="1040" y="2248" class="cardText">para ganhar tempo e escalar operacoes.</text>
+  <line x1="140" y1="2305" x2="340" y2="2305" class="wire"/>
+  <line x1="440" y1="2305" x2="640" y2="2305" class="wire"/>
+  <line x1="740" y1="2305" x2="940" y2="2305" class="wire"/>
+  <line x1="1040" y1="2305" x2="1240" y2="2305" class="wire"/>
+  <text x="100" y="2545" class="small">Os cards podem abrir detalhes, provas sociais, ferramentas usadas e CTA individual.</text>
+
+  <rect x="40" y="2660" width="1360" height="880" rx="30" fill="url(#sectionLeather)"/>
+  <text x="100" y="2750" class="eyebrow">Portfolio</text>
+  <text x="100" y="2810" class="sectionTitle">Galeria visual em destaque</text>
+  <text x="100" y="2870" class="body">A estrutura abaixo funciona tanto para projetos de marketing quanto para imagens</text>
+  <text x="100" y="2905" class="body">de cortes, trabalhos ou outros registros visuais que voce queira destacar.</text>
+
+  <rect x="100" y="2980" width="380" height="420" rx="24" fill="#181818" stroke="#D0A24A"/>
+  <rect x="510" y="2980" width="380" height="200" rx="24" fill="#131C28" stroke="#35517A"/>
+  <rect x="920" y="2980" width="380" height="420" rx="24" fill="#241B16" stroke="#8B6B4B"/>
+  <rect x="510" y="3200" width="380" height="200" rx="24" fill="#181818" stroke="#7B5A28"/>
+  <text x="290" y="3200" class="small" text-anchor="middle">Imagem destaque 01</text>
+  <text x="700" y="3090" class="small" text-anchor="middle">Imagem 02</text>
+  <text x="1110" y="3200" class="small" text-anchor="middle">Imagem destaque 03</text>
+  <text x="700" y="3310" class="small" text-anchor="middle">Imagem 04</text>
+  <rect x="100" y="3425" width="280" height="56" rx="28" fill="#D0A24A"/>
+  <text x="240" y="3460" class="buttonText" text-anchor="middle">VER MAIS TRABALHOS</text>
+
+  <rect x="40" y="3580" width="1360" height="430" rx="30" fill="#111111" stroke="#7B5A28"/>
+  <text x="100" y="3670" class="eyebrow">Contact</text>
+  <text x="100" y="3730" class="sectionTitle">Contato + informacoes da empresa</text>
+  <rect x="100" y="3800" width="520" height="140" rx="20" fill="#171717"/>
+  <text x="140" y="3850" class="cardTitle">Canais de contato</text>
+  <text x="140" y="3892" class="cardText">WhatsApp, email, Instagram e botao de atendimento rapido.</text>
+  <rect x="700" y="3800" width="600" height="140" rx="20" fill="#101722"/>
+  <text x="740" y="3850" class="cardTitle">Informacoes comerciais</text>
+  <text x="740" y="3892" class="cardText">Cidade, horario de atendimento, link do mapa e resumo de servicos.</text>
+
+  <rect x="40" y="4040" width="1360" height="100" rx="18" fill="#090909"/>
+  <text x="100" y="4102" class="nav">FOOTER</text>
+  <text x="1320" y="4102" class="small" text-anchor="end">Links por ancoras + direitos + redes sociais</text>
+</svg>

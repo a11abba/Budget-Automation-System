@@ -1,0 +1,5 @@
+[mcp_servers.gsheets]
+command = "C:\\Program Files\\nodejs\\npx.cmd"
+args = ["-y", "mcp-gsheets@latest"]
+env = { GOOGLE_PROJECT_ID = "your-google-project-id", GOOGLE_APPLICATION_CREDENTIALS = "C:\\absolute\\path\\to\\service-account-key.json" }
+
