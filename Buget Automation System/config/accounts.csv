@@ -1,0 +1,16 @@
+account_key,account_cid,account_name,source_tab,campaign_pattern,monthly_budget,additional_budget,days_mode,distribution_model,main_kpi,minimum_campaign_budget,active
+NLE_MICRO,,NLE Microsoft,NLE Micro,^NLE,25000,0,total,manual,conv_value,1,true
+SUP,360-222-3263,SUP,SUP,SUP,4000,0,total,automatic,conv_value,1,true
+MCO,287-267-2981,MCO,MCO,^MCO,2000,0,total,automatic,conversions,1,true
+TWE_SPA,557-923-8518,TWE Spa,TWE | SPA,^(?=.*TWE)(?!.*Academy)(?!.*Shop).*,1250,0,total,automatic,conv_value,1,true
+TWE_ACAD,958-781-0170,TWE Academy,TWE | Acad,^(?=.*TWE)(?=.*Academy).*,1250,0,total,manual,conv_value,1,true
+TWE_SHOP,557-923-8518,TWE Shop,TWE | Shop,^(?=.*TWE)(?=.*Shop).*,300,0,total,automatic,conv_value,1,true
+FLO,191-044-1639,FLO,FLO,^FLO,500,0,total,automatic,conv_value,1,true
+SFO,801-713-2041,SFO,SFO,^SFO,2500,0,total,automatic,conv_value,1,true
+BAS,712-986-2599,Bulletproof Auto Spa,BAS,BPA Spa|Tesla,3000,0,total,automatic,conv_value,1,true
+DSL,658-746-1837,DSL,DSL,^DSL,2000,0,total,automatic,conv_value,1,true
+DGY,969-595-7285,DGY,DGY,^DGY,700,0,business,automatic,conv_value,1,true
+IMP,,IMP,IMP,^IMP,650,0,total,manual,conv_value,1,true
+DFC,,DFC,DFC,^DFC,10007.55,0,total,manual,conv_value,1,false
+FOTS,,FOTS,FOTS,^FOTS,4000,0,business,manual,conv_value,1,false
+MTT,,MTT,MTT,^MTT,400,0,total,manual,conv_value,1,false

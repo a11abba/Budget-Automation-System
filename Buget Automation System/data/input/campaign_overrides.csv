@@ -1,0 +1,7 @@
+account_key,campaign_name,selected_window,manual_budget_weight,notes,promo_multiplier,promo_active,last_reviewed
+DSL,DSL | Sbra,monthly,,,,false,
+DSL,DSL | Snbr | US | Criminal Defense,monthly,,,,false,
+DSL,DSL | Snbr | US | Family Lawyer,monthly,,,,false,
+DSL,DSL | Snbr | US | Probate & Estate Lawyer,monthly,,,,false,
+DSL,DSL | Sbra | Competitors,monthly,,,,false,
+DSL,DSL | Snbr | General Law,monthly,,,2,false,

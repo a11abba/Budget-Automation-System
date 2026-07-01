@@ -1,0 +1,21 @@
+account_cid,account_name,report_tab,lookback_window,report_last_run,campaign_name,budget,status,status_reason,cost,conversions,conv_value,daily_avg_spend,campaign_status
+658-746-1837,DSL,Month Costs,Current month,2026-06-30,DSL | Snbr | US | Criminal Defense,10,ENABLED,,0,0,0,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 30 Days,30 days,2026-06-30,DSL | Sbra,4,ENABLED,,82.197454,2,200,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 30 Days,30 days,2026-06-30,DSL | Snbr | US | Criminal Defense,10,ENABLED,,340.530229,6.95918,645.918,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 30 Days,30 days,2026-06-30,DSL | Snbr | US | Family Lawyer,26,ENABLED,,891.991185,13.5,1125,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 30 Days,30 days,2026-06-30,DSL | Snbr | US | Probate & Estate Lawyer,16,ENABLED,,481.534267,4,350,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 30 Days,30 days,2026-06-30,DSL | Sbra | Competitors,1,ENABLED,,5.922547,0,0,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 30 Days,30 days,2026-06-30,DSL | Snbr | General Law,11,ENABLED,,208.610163,13.37364,1112.364,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 60 Days,60 days,2026-06-30,DSL | Sbra,4,ENABLED,,157.34528,4,400,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 60 Days,60 days,2026-06-30,DSL | Snbr | US | Criminal Defense,10,ENABLED,,708.994739,17.95918,1695.918,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 60 Days,60 days,2026-06-30,DSL | Snbr | US | Family Lawyer,26,ENABLED,,1658.936752,25.5,1925,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 60 Days,60 days,2026-06-30,DSL | Snbr | US | Probate & Estate Lawyer,16,ENABLED,,1174.563435,11,950,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 60 Days,60 days,2026-06-30,DSL | Sbra | Competitors,1,ENABLED,,9.842547,1,50,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 60 Days,60 days,2026-06-30,DSL | Snbr | General Law,11,ENABLED,,228.361189,15.37364,1262.364,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-06-30,DSL | Sbra,4,ENABLED,,274.32075,5.5,550,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-06-30,DSL | Snbr | US | Criminal Defense,10,ENABLED,,1136.680612,20.95918,1995.918,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-06-30,DSL | Snbr | US | Family Lawyer,26,ENABLED,,2455.978919,41.996034,4324.6034,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-06-30,DSL | Snbr | US | Probate & Estate Lawyer,16,ENABLED,,1810.198204,18,1500,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-06-30,DSL | Sbra | Competitors,1,ENABLED,,21.692547,1,50,,ENABLED
+658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-06-30,DSL | Snbr | General Law,11,ENABLED,,228.361189,15.37364,1262.364,,ENABLED
+

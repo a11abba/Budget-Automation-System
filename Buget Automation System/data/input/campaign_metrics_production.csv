@@ -1,0 +1,72 @@
+account_key,account_cid,account_name,report_tab,lookback_window,report_last_run,campaign_name,budget,status,status_reason,cost,conversions,conv_value,daily_avg_spend,campaign_status
+DGY,969-595-7285,DGY,Month Costs,Current month,2026-07-01,DGY | DGEN | General,0,ENABLED,,1.76,0.00,0.00,,ENABLED
+SFO,801-713-2041,SFO,Month Costs,Current month,2026-07-01,SFO | Snbr | Non-Branded | SFO | CA - VAN | Lead Gen,0,ENABLED,,30.81,0.00,0.00,,ENABLED
+SFO,801-713-2041,SFO,Month Costs,Current month,2026-07-01,SFO | Sbra | Branded | SFO | CA - VAN | Lead Gen,0,ENABLED,,753.36,48.39,0.00,,ENABLED
+SFO,801-713-2041,SFO,Month Costs,Current month,2026-07-01,SFO | pMax | SFO | CA-VAN | Lead Gen,0,ENABLED,,1123.54,16.50,0.00,,ENABLED
+SFO,801-713-2041,SFO,Month Costs,Current month,2026-07-01,SFO | pMax | SFO | CA | eCommerce,0,ENABLED,,368.68,8.21,2364.05,,ENABLED
+SUP,360-222-3263,SUP,Month Costs,Current month,2026-07-01,SUP | Sbra | CA | Pure-Brand,0,ENABLED,,197.12,11.00,1100.00,,ENABLED
+SUP,360-222-3263,SUP,Month Costs,Current month,2026-07-01,Snbr | SUP | CA | Classified Advertising,0,ENABLED,,6.63,0.00,0.00,,ENABLED
+SUP,360-222-3263,SUP,Month Costs,Current month,2026-07-01,SUP | CA | Display | Catch-All,0,ENABLED,,1246.04,212.00,21200.00,,ENABLED
+SUP,360-222-3263,SUP,Month Costs,Current month,2026-07-01,pMax | SUP | CA | WEST | Catch-All | Non-Brand,0,ENABLED,,1077.54,59.66,4708.76,,ENABLED
+SUP,360-222-3263,SUP,Month Costs,Current month,2026-07-01,pMax | SUP | CA | CENTRAL| Catch-All | Non-Brand,0,ENABLED,,673.66,53.99,5238.57,,ENABLED
+SUP,360-222-3263,SUP,Month Costs,Current month,2026-07-01,"SUP | AB,BC,SK,MB,ON | dGen | Catch-All",0,ENABLED,,682.56,0.00,0.00,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Month Costs,Current month,2026-07-01,TWE | pMax | TWS | WPG | Spa | Non-Brand | Bookings,0,ENABLED,,0.18,0.00,0.00,,ENABLED
+TWE_SHOP,557-923-8518,TWE Shop,Month Costs,Current month,2026-07-01,TWE | SS | TWS |  WPG | Shop | eCommerce (HOLD),0,ENABLED,,0.00,0.00,0.00,,ENABLED
+TWE_ACAD,958-781-0170,TWE Academy,Month Costs,Current month,2026-07-01,TWE | pMax | WBS | WPG | Academy | Non-Brand | Leads,0,ENABLED,,0.00,0.00,0.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Sbra | BPA Spa | Bulletproof Auto Spa,0,ENABLED,,0.21,2.00,2000.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Snbr | BPA Spa | Paint Protection,0,ENABLED,,1221.57,3.00,6002.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Dgen | BPA Spa | Paint Protection | Ferrari,0,ENABLED,,162.05,0.00,0.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Dgen | BPA Spa | Paint Protection,0,ENABLED,,93.43,2.00,2.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Dgen | BPA Spa | Paint Protection | Porsche,0,ENABLED,,151.15,1.00,1.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Snbr | Tesla | BPA Spa | PPF | New,0,ENABLED,,199.69,0.00,0.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Month Costs,Current month,2026-07-01,Snbr | BPA Spa | Paint Protection Bid Strategy,0,ENABLED,,1144.67,3.00,12001.00,,ENABLED
+DGY,969-595-7285,DGY,Sheet KPI Table - 90 Days,90 days,2026-07-01,DGY | Sbra | Diamond-Gallery,0,ENABLED,,409.87,1535.00,3951.60,,ENABLED
+DGY,969-595-7285,DGY,Sheet KPI Table - 90 Days,90 days,2026-07-01,DGY | PMAX | Materials,0,ENABLED,,580.50,5311.85,3929.48,,ENABLED
+DGY,969-595-7285,DGY,Sheet KPI Table - 90 Days,90 days,2026-07-01,DGY | PMAX | Custom Engagement Ring,0,ENABLED,,503.88,11855.22,1585.32,,ENABLED
+DGY,969-595-7285,DGY,Sheet KPI Table - 90 Days,90 days,2026-07-01,DGY | DGEN | General,0,ENABLED,,511.38,7063.65,706.36,,ENABLED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Dyns | try.moweco.ca | 2026,0,PAUSED,,126.72,4.50,0.00,,PAUSED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Sbra | Moweco | 2026,0,PAUSED,,145.75,5.50,0.00,,PAUSED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Snbr | Grass | 2026,0,PAUSED,,1045.29,56.30,0.00,,PAUSED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Snbr | Lawn | 2026,0,PAUSED,,3834.27,198.87,0.00,,PAUSED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Snbr | Clean Up | 2026,0,PAUSED,,1401.99,53.50,0.00,,PAUSED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Snbr | Yard | 2026,0,PAUSED,,786.07,30.33,0.00,,PAUSED
+MCO,287-267-2981,MCO,Sheet KPI Table - 90 Days,90 days,2026-07-01,MCO | TRIBBUTE | Winnipeg | Sbra | Competitor | 2026,0,PAUSED,,102.50,5.00,1.00,,PAUSED
+SFO,801-713-2041,SFO,Sheet KPI Table - 90 Days,90 days,2026-07-01,SFO | Snbr | Non-Branded | SFO | CA - VAN | Lead Gen,0,ENABLED,,177.83,2.00,0.00,,ENABLED
+SFO,801-713-2041,SFO,Sheet KPI Table - 90 Days,90 days,2026-07-01,SFO | Sbra | Branded | SFO | CA - VAN | Lead Gen,0,ENABLED,,2143.64,187.62,704.70,,ENABLED
+SFO,801-713-2041,SFO,Sheet KPI Table - 90 Days,90 days,2026-07-01,SFO | pMax | SFO | CA-VAN | Lead Gen,0,ENABLED,,2091.42,69.50,0.00,,ENABLED
+SFO,801-713-2041,SFO,Sheet KPI Table - 90 Days,90 days,2026-07-01,SFO | pMax | SFO | CA | eCommerce,0,ENABLED,,1595.32,32.21,7850.87,,ENABLED
+SFO,801-713-2041,SFO,Sheet KPI Table - 90 Days,90 days,2026-07-01,SFO | Snbr | AiMax Test | Lead Gen,0,ENABLED,,195.48,0.00,0.00,,ENABLED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,SUP | Sbra | CA | Pure-Brand,0,ENABLED,,436.27,32.13,3212.70,,ENABLED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,Snbr | SUP | CA | Classified Advertising,0,ENABLED,,235.04,1.00,100.00,,ENABLED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,SUP | CA | Display | Catch-All,0,ENABLED,,3833.16,683.00,68299.79,,ENABLED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,pMax | SUP | CA | WEST | Catch-All | Non-Brand,0,ENABLED,,3415.69,251.36,21456.35,,ENABLED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,pMax | SUP | CA | CENTRAL| Catch-All | Non-Brand,0,ENABLED,,2063.57,128.00,12479.59,,ENABLED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,pMax | SUP | CA | EAST | Catch-All | Non-Brand,0,PAUSED,,184.64,11.00,1100.00,,PAUSED
+SUP,360-222-3263,SUP,Sheet KPI Table - 90 Days,90 days,2026-07-01,"SUP | AB,BC,SK,MB,ON | dGen | Catch-All",0,ENABLED,,682.56,0.00,0.00,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | pMax | TWS | WPG | Spa | Non-Brand | Bookings,0,ENABLED,,1695.16,1116.74,582.93,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | Sbra | TWS | WPG | Spa | Branded,0,ENABLED,,902.64,1054.34,456.94,,ENABLED
+TWE_SHOP,557-923-8518,TWE Shop,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | SS | TWS |  WPG | Shop | eCommerce (HOLD),0,ENABLED,,577.76,8.00,977.73,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | Snbr | TWS |  WPG | Spa | Laser Hair Removal,0,ENABLED,,737.61,73.53,9.00,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | Dgen | TWS |  WPG | Spa | 260408 - 260420 | Spring Open House,0,PAUSED,,300.15,2.00,275.08,,PAUSED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | YT | TWS |  WPG | Spa | 260408 - 260420 | Spring Open House 2,0,PAUSED,,200.20,0.00,0.00,,PAUSED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | YT | TWS |  WPG | Spa | 260424 - 260511 | Mothers Day 2026,0,ENABLED,,399.95,0.00,0.00,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | Snbr | TWS |  WPG | Spa | Tattoo Removal,0,ENABLED,,260.61,50.00,32.00,,ENABLED
+TWE_SPA,557-923-8518,TWE Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | Ynbr | TWS | WPG | Spa | Tattoo Removal,0,ENABLED,,4.57,0.00,0.00,,ENABLED
+TWE_ACAD,958-781-0170,TWE Academy,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | pMax | WBS | WPG | Academy | Non-Brand | Leads,0,ENABLED,,3368.50,86.00,6847.28,,ENABLED
+TWE_ACAD,958-781-0170,TWE Academy,Sheet KPI Table - 90 Days,90 days,2026-07-01,TWE | Sbra | WBS | WPG | Academy | Branded,0,ENABLED,,391.89,38.00,6558.23,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Sbra | BPA Spa | Bulletproof Auto Spa,0,ENABLED,,13.62,2.00,2000.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Snbr | BPA Spa | Paint Protection,0,ENABLED,,3542.99,23.00,37016.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Dgen | BPA Spa | Paint Protection | Ferrari,0,ENABLED,,740.02,1.50,1.50,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Dgen | BPA Spa | Paint Protection,0,ENABLED,,1300.88,3.00,3.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Dgen | BPA Spa | Paint Protection | Porsche,0,ENABLED,,1097.70,4.50,6003.50,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Snbr | Tesla | BPA Spa | PPF | New,0,ENABLED,,373.86,0.00,0.00,,ENABLED
+BAS,712-986-2599,Bulletproof Auto Spa,Sheet KPI Table - 90 Days,90 days,2026-07-01,Snbr | BPA Spa | Paint Protection Bid Strategy,0,ENABLED,,1703.91,5.00,12003.00,,ENABLED
+DSL,658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-07-01,DSL | Sbra,0,ENABLED,,274.32,5.50,550.00,,ENABLED
+DSL,658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-07-01,DSL | Snbr | US | Criminal Defense,0,ENABLED,,1136.68,20.96,1995.92,,ENABLED
+DSL,658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-07-01,DSL | Snbr | US | Family Lawyer,0,ENABLED,,2455.98,42.00,4324.60,,ENABLED
+DSL,658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-07-01,DSL | Snbr | US | Probate & Estate Lawyer,0,ENABLED,,1810.20,18.00,1500.00,,ENABLED
+DSL,658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-07-01,DSL | Sbra | Competitors,0,ENABLED,,21.69,1.00,50.00,,ENABLED
+DSL,658-746-1837,DSL,Sheet KPI Table - 90 Days,90 days,2026-07-01,DSL | Snbr | General Law,0,ENABLED,,228.36,15.37,1262.36,,ENABLED
+FLO,191-044-1639,FLO,Sheet KPI Table - 90 Days,90 days,2026-07-01,FLO | US | Florida | PMAX | 250611 - 250925,0,PAUSED,,765.20,11597.52,11597.52,,PAUSED
+FLO,191-044-1639,FLO,Sheet KPI Table - 90 Days,90 days,2026-07-01,FLO | US | Florida | Branded | Ongoing,0,PAUSED,,305.17,1151.00,1151.00,,PAUSED
+FLO,191-044-1639,FLO,Sheet KPI Table - 90 Days,90 days,2026-07-01,FLO | US | Shop | PMAX | 250607,0,PAUSED,,811.50,2508.48,2508.48,,PAUSED

@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "calendar": {"as_of_date": "2026-07-01", "promo_days_remaining": 7},
+  "model": {
+    "manual_override_total": 1.0,
+    "stale_threshold_days": 14,
+    "minimum_conversions": 1.0,
+    "window_fallback_order": ["Current month", "30 days", "60 days", "90 days"]
+  },
+  "segment_split": {"enabled": true, "allocation_mode": "reporting_only"},
+  "platform_split": {"enabled": false, "note": "Reserved for a future implementation; ignored by the allocation engine."}
+}

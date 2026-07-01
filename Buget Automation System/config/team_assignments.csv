@@ -1,0 +1,13 @@
+employee_email,account_key,role,active
+,NLE_MICRO,manager,true
+,SUP,manager,true
+,MCO,manager,true
+,TWE_SPA,manager,true
+,TWE_ACAD,manager,true
+,TWE_SHOP,manager,true
+,FLO,manager,true
+,SFO,manager,true
+,BAS,manager,true
+,DSL,manager,true
+,DGY,manager,true
+,IMP,manager,true
