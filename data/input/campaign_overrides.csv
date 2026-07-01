@@ -1,0 +1,5 @@
+account_key,campaign_name,selected_window,manual_budget_weight,notes,promo_multiplier,promo_active,last_reviewed
+ACME,ACME | Search | Brand,monthly,,,,false,
+ACME,ACME | Search | Non-Brand,monthly,,,,false,
+NORTHSTAR,NORTHSTAR | pMax | Shopping,monthly,,,,false,
+NORTHSTAR,NORTHSTAR | Search | Brand,monthly,,,,false,

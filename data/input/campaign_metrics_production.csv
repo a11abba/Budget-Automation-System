@@ -1,0 +1,8 @@
+account_key,account_cid,account_name,report_tab,lookback_window,report_last_run,campaign_name,budget,status,status_reason,cost,conversions,conv_value,daily_avg_spend,campaign_status
+ACME,000-000-0000,Acme Services,Month Costs,Current month,2026-07-01,ACME | Search | Brand,25,ENABLED,,900,30,6000,,ENABLED
+ACME,000-000-0000,Acme Services,Month Costs,Current month,2026-07-01,ACME | Search | Non-Brand,40,ENABLED,,1400,20,4000,,ENABLED
+ACME,000-000-0000,Acme Services,KPI 90 Days,90 days,2026-07-01,ACME | Search | Brand,25,ENABLED,,2600,90,18000,,ENABLED
+ACME,000-000-0000,Acme Services,KPI 90 Days,90 days,2026-07-01,ACME | Search | Non-Brand,40,ENABLED,,4100,60,12000,,ENABLED
+NORTHSTAR,111-111-1111,Northstar Retail,Month Costs,Current month,2026-07-01,NORTHSTAR | pMax | Shopping,35,ENABLED,,700,12,3600,,ENABLED
+NORTHSTAR,111-111-1111,Northstar Retail,KPI 90 Days,90 days,2026-07-01,NORTHSTAR | pMax | Shopping,35,ENABLED,,2200,42,12600,,ENABLED
+NORTHSTAR,111-111-1111,Northstar Retail,KPI 90 Days,90 days,2026-07-01,NORTHSTAR | Search | Brand,15,ENABLED,,800,18,5400,,ENABLED
