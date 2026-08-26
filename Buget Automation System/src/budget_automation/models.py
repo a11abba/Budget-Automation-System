@@ -33,6 +33,7 @@ class Metric:
     status: str
     status_reason: str
     cost: float
+    clicks: float
     conversions: float
     conv_value: float
     daily_avg_spend: float | None
@@ -63,6 +64,7 @@ class Recommendation:
     effective_window: str
     current_budget: float
     spend: float
+    clicks: float
     conversions: float
     conv_value: float
     cpa: float | None

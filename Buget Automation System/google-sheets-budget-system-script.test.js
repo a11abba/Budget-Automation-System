@@ -56,10 +56,12 @@ test('budget weight is always based on the visible KPI values in column G', func
   assert.doesNotMatch(formula, /K17:K1000/);
 });
 
-test('column G switches between Conversions and Conversion Value from Main KPI', function () {
+test('column G switches among Clicks, Conversions and Conversion Value from Main KPI', function () {
   const formula = context.mainKpiValuesFormula_();
 
   assert.match(formula, /\$G\$6="Conversion Value"/);
+  assert.match(formula, /\$G\$6="Clicks"/);
+  assert.match(formula, /'Calc_V2'!\$R\$2:\$R\$985/);
   assert.match(formula, /'Calc_V2'!\$Q\$2:\$Q\$985/);
   assert.match(formula, /'Calc_V2'!\$H\$2:\$H\$985/);
 });
@@ -72,16 +74,29 @@ test('manual campaign weights override only the final budget and only at 100%', 
 });
 
 test('existing Main KPI selector is reused in G6 and the extra G11 control is removed', function () {
-  assert.match(source, /mainKpiOptions = \['Conversions', 'Conversion Value'\]/);
+  assert.match(source, /mainKpiOptions = \['Conversions', 'Conversion Value', 'Clicks'\]/);
   assert.match(source, /getRange\('G6'\)/);
   assert.match(source, /getRange\('F11:G11'\)/);
   assert.match(source, /clearDataValidations\(\)/);
+});
+
+test('database and calculation layers carry imported clicks', function () {
+  assert.match(source, /'Clicks'/);
+  assert.match(source, /'clicks'/);
+  assert.match(source, /clicks,' \+ quoted \+ '!M12:M1000/);
+  assert.match(source, /getRange\('R1'\)\.setValue\('Clicks'\)/);
 });
 
 test('report selector includes the 90-day row and window weights are labeled active', function () {
   assert.match(source, /INDEX\(\$N\$8:\$N\$11,MATCH\(\$N\$3,\$M\$8:\$M\$11,0\)\)/);
   assert.match(source, /'KPI Window Weight'/);
   assert.doesNotMatch(source, /Window Weight \(inactive\)/);
+});
+
+test('setup preserves real import markers instead of fabricating today as a successful run', function () {
+  assert.match(source, /getRange\('O8:O11'\)\.getDisplayValues\(\)/);
+  assert.doesNotMatch(source, /\['Current month', 'Month Costs', '=TEXT\(TODAY\(\)/);
+  assert.match(source, /updated,TEXT\('Manual Input'!" \+ lastRunCell/);
 });
 
 test('setup creates manager instructions and hides system sheets', function () {

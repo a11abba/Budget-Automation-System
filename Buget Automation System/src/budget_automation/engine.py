@@ -63,14 +63,14 @@ def run_model(config: dict, accounts: list[Account], metrics: list[Metric], over
             diagnostics: list[str] = []
             if "Current month" not in windows: diagnostics.append("missing current month")
             if used_fallback: diagnostics.append(f"window fallback: {effective_window}")
-            if chosen.conversions < minimum_conversions: diagnostics.append("low volume")
+            if account.main_kpi != "clicks" and chosen.conversions < minimum_conversions: diagnostics.append("low volume")
             if not chosen.report_last_run: diagnostics.append("missing report timestamp")
             elif (as_of - chosen.report_last_run).days > stale_days: diagnostics.append("stale report")
-            kpi_value = chosen.conv_value if account.main_kpi == "conv_value" else chosen.conversions
+            kpi_value = {"conv_value": chosen.conv_value, "clicks": chosen.clicks}.get(account.main_kpi, chosen.conversions)
             account_rows.append(Recommendation(
                 account_key=account.account_key, account_cid=account.account_cid or chosen.account_cid, account_name=account.account_name,
                 campaign_name=chosen.campaign_name, account_budget=account.monthly_budget + account.additional_budget, segment=_segment(chosen.campaign_name),
-                selected_window=override.selected_window, effective_window=effective_window, current_budget=current.budget, spend=chosen.cost,
+                selected_window=override.selected_window, effective_window=effective_window, current_budget=current.budget, spend=chosen.cost, clicks=chosen.clicks,
                 conversions=chosen.conversions, conv_value=chosen.conv_value, cpa=(chosen.cost / chosen.conversions) if chosen.conversions > 0 else None,
                 kpi_value=kpi_value, manual_budget_weight=override.manual_budget_weight, promo_multiplier=override.promo_multiplier,
                 promo_active=override.promo_active, notes=override.notes, diagnostics=diagnostics,

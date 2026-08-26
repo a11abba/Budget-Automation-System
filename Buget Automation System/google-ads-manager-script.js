@@ -11,9 +11,8 @@
 
 function main() {
   var SPREADSHEET_URLS = [
-    'https://docs.google.com/spreadsheets/d/16PUOFeuXx8TjEookr3vYhoJCJghamDX6oTlTw0oOs98/edit'
-    // To add another spreadsheet, put a comma after the line above and add:
-    // 'https://docs.google.com/spreadsheets/d/NEW_SPREADSHEET_ID/edit'
+    'https://docs.google.com/spreadsheets/d/16PUOFeuXx8TjEookr3vYhoJCJghamDX6oTlTw0oOs98/edit',
+    'https://docs.google.com/spreadsheets/d/1VXVEkBqtsnLBs5co1QEUGBtiBPIU06d0xizgRTZ3qSQ/edit'
   ];
 
   for (var spreadsheetIndex = 0; spreadsheetIndex < SPREADSHEET_URLS.length; spreadsheetIndex++) {
@@ -27,8 +26,7 @@ function processSpreadsheet_(spreadsheetUrl) {
   var ss = SpreadsheetApp.openByUrl(spreadsheetUrl);
   var accountIds = getAccountIds_(ss);
   if (accountIds.length === 0) {
-    Logger.log('No account IDs found in Manual Input!C1 for ' + spreadsheetUrl);
-    return;
+    throw new Error('No account IDs found in the spreadsheet configuration for ' + spreadsheetUrl);
   }
 
   Logger.log('Processing spreadsheet: ' + ss.getName());
@@ -54,15 +52,24 @@ function processSpreadsheet_(spreadsheetUrl) {
     }
   ];
 
+  outputs = outputs.filter(function (output) {
+    return Boolean(ss.getSheetByName(output.sheetName));
+  });
+  if (outputs.length === 0) {
+    throw new Error('No supported report tabs found in ' + spreadsheetUrl);
+  }
+
   for (var i = 0; i < outputs.length; i++) {
     outputs[i].rows = [];
   }
 
   var accountIterator = AdsManagerApp.accounts().withIds(accountIds).get();
+  var processedAccounts = 0;
 
   while (accountIterator.hasNext()) {
     var account = accountIterator.next();
     AdsManagerApp.select(account);
+    processedAccounts++;
     Logger.log('Processing account: ' + account.getName() + ' (' + account.getCustomerId() + ')');
 
     for (var outputIndex = 0; outputIndex < outputs.length; outputIndex++) {
@@ -70,9 +77,16 @@ function processSpreadsheet_(spreadsheetUrl) {
     }
   }
 
+  if (processedAccounts === 0) {
+    throw new Error('None of the configured account IDs are accessible from this manager account.');
+  }
+
   for (var writeIndex = 0; writeIndex < outputs.length; writeIndex++) {
     writeOutput_(ss, outputs[writeIndex].sheetName, outputs[writeIndex].rows);
   }
+
+  SpreadsheetApp.flush();
+  markSuccessfulImport_(ss, today, outputs);
 
   Logger.log('Import completed successfully for ' + ss.getName() + '.');
 }
@@ -80,11 +94,9 @@ function processSpreadsheet_(spreadsheetUrl) {
 function getAccountIds_(ss) {
   var ids = [];
   var manualInput = ss.getSheetByName('Manual Input');
-  if (!manualInput) {
-    return ids;
-  }
-
-  var values = manualInput.getRange('C1:C2').getDisplayValues();
+  var values = manualInput
+    ? manualInput.getRange('C1:C2').getDisplayValues()
+    : accountIdValuesFromClientTabs_(ss);
   for (var row = 0; row < values.length; row++) {
     var text = String(values[row][0] || '').trim();
     var matches = text.match(/\d{3}-\d{3}-\d{4}/g);
@@ -102,6 +114,35 @@ function getAccountIds_(ss) {
   return ids;
 }
 
+function accountIdValuesFromClientTabs_(ss) {
+  var excluded = {};
+  for (var i = 0; i < IMPORT_SHEET_NAMES_().length; i++) {
+    excluded[IMPORT_SHEET_NAMES_()[i]] = true;
+  }
+  var values = [];
+  var sheets = ss.getSheets();
+  for (var sheetIndex = 0; sheetIndex < sheets.length; sheetIndex++) {
+    var sheet = sheets[sheetIndex];
+    if (excluded[sheet.getName()]) {
+      continue;
+    }
+    var headerValues = sheet.getRange('A1:C2').getDisplayValues();
+    for (var row = 0; row < headerValues.length; row++) {
+      values.push([headerValues[row].join(' ')]);
+    }
+  }
+  return values;
+}
+
+function IMPORT_SHEET_NAMES_() {
+  return [
+    'Month Costs',
+    'Sheet KPI Table - 30 Days',
+    'Sheet KPI Table - 60 Days',
+    'Sheet KPI Table - 90 Days'
+  ];
+}
+
 function appendCampaignRows_(rows, dateCondition) {
   var query =
     'SELECT ' +
@@ -112,6 +153,7 @@ function appendCampaignRows_(rows, dateCondition) {
     'campaign_budget.type, ' +
     'customer.currency_code, ' +
     'metrics.cost_micros, ' +
+    'metrics.clicks, ' +
     'metrics.conversions_value, ' +
     'metrics.conversions ' +
     'FROM campaign ' +
@@ -127,6 +169,7 @@ function appendCampaignRows_(rows, dateCondition) {
     var budgetName = row.campaignBudget && row.campaignBudget.name ? row.campaignBudget.name : '';
     var budgetType = row.campaignBudget && row.campaignBudget.type ? row.campaignBudget.type : '';
     var cost = (row.metrics.costMicros || 0) / 1000000;
+    var clicks = row.metrics.clicks || 0;
     var convValue = row.metrics.conversionsValue || 0;
     var conversions = row.metrics.conversions || 0;
     var campaignStatus = row.campaign.status || '';
@@ -143,7 +186,8 @@ function appendCampaignRows_(rows, dateCondition) {
       '',
       cost,
       convValue,
-      conversions
+      conversions,
+      clicks
     ]);
   }
 }
@@ -151,25 +195,48 @@ function appendCampaignRows_(rows, dateCondition) {
 function writeOutput_(ss, sheetName, rows) {
   var sheet = ss.getSheetByName(sheetName);
   if (!sheet) {
-    Logger.log("Sheet '" + sheetName + "' not found.");
-    return;
+    throw new Error("Required sheet '" + sheetName + "' not found.");
   }
 
   var lastRow = sheet.getLastRow();
   if (lastRow >= 12) {
-    sheet.getRange(12, 1, lastRow - 11, 12).clearContent();
+    sheet.getRange(12, 1, lastRow - 11, 13).clearContent();
   }
 
   if (rows.length > 0) {
-    sheet.getRange(12, 1, rows.length, 12).setValues(rows);
+    sheet.getRange(12, 1, rows.length, 13).setValues(rows);
   }
 
   Logger.log(sheetName + ' updated with ' + rows.length + ' rows.');
 }
 
+function markSuccessfulImport_(ss, importedAt, outputs) {
+  var manualInput = ss.getSheetByName('Manual Input');
+  if (!manualInput) {
+    Logger.log('Manual Input not present; successful import marker skipped.');
+    return;
+  }
+
+  var importDate = Utilities.formatDate(
+    importedAt,
+    ss.getSpreadsheetTimeZone(),
+    'yyyy-MM-dd'
+  );
+  var dates = [];
+  for (var i = 0; i < outputs.length; i++) {
+    dates.push([importDate]);
+  }
+
+  manualInput.getRange('O8:O11')
+    .setValues(dates)
+    .setNote('Last successful import date. Updated by the Google Ads Manager Script only after all four report tabs are written successfully.');
+
+  Logger.log('Successful import marker updated to ' + importDate + '.');
+}
+
 function dateBetweenCondition_(today, daysBack) {
   var start = new Date(today.getTime());
-  start.setDate(start.getDate() - daysBack);
+  start.setDate(start.getDate() - (daysBack - 1));
   return "segments.date BETWEEN '" + formatDate_(start) + "' AND '" + formatDate_(today) + "'";
 }
 

@@ -51,7 +51,7 @@ def load_metrics(path: str | Path) -> list[Metric]:
             account_name=(row.get("account_name") or "").strip(), report_tab=row["report_tab"].strip(), lookback_window=row["lookback_window"].strip(),
             report_last_run=_date(row.get("report_last_run")), campaign_name=row["campaign_name"].strip(), budget=_float(row.get("budget")),
             status=(row.get("status") or "").strip(), status_reason=(row.get("status_reason") or "").strip(), cost=_float(row.get("cost")),
-            conversions=_float(row.get("conversions")), conv_value=_float(row.get("conv_value")), daily_avg_spend=_optional_float(row.get("daily_avg_spend")),
+            clicks=_float(row.get("clicks")), conversions=_float(row.get("conversions")), conv_value=_float(row.get("conv_value")), daily_avg_spend=_optional_float(row.get("daily_avg_spend")),
             campaign_status=(row.get("campaign_status") or "").strip(),
         ) for row in csv.DictReader(handle) if row.get("campaign_name", "").strip()]
 

@@ -11,7 +11,7 @@ from pathlib import Path
 HEADERS = [
     "account_cid", "account_name", "report_tab", "lookback_window",
     "report_last_run", "campaign_name", "budget", "status", "status_reason",
-    "cost", "conversions", "conv_value", "daily_avg_spend", "campaign_status",
+    "cost", "clicks", "conversions", "conv_value", "daily_avg_spend", "campaign_status",
 ]
 
 
@@ -58,6 +58,7 @@ def main() -> None:
                 "status": pick(row, "Status", default=campaign_status),
                 "status_reason": pick(row, "Status reasons", "Status reason"),
                 "cost": pick(row, "Cost", default="0"),
+                "clicks": pick(row, "Clicks", default="0"),
                 "conversions": pick(row, "Conversions", default="0"),
                 "conv_value": pick(row, "Value", "Conversion value", default="0"),
                 "daily_avg_spend": pick(row, "Daily avg spend"),
@@ -67,4 +68,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

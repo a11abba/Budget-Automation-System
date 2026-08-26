@@ -20,6 +20,9 @@
     <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
       <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
     </filter>
+    <clipPath id="aboutGlobeClip">
+      <circle cx="1030" cy="1430" r="230"/>
+    </clipPath>
     <style>
       .title { font: 700 50px 'Georgia', serif; letter-spacing: 1px; fill: #F6F1E8; }
       .sectionTitle { font: 700 38px 'Georgia', serif; letter-spacing: 0.8px; fill: #D0A24A; }
@@ -27,11 +30,16 @@
       .nav { font: 600 15px 'Arial', sans-serif; letter-spacing: 2px; fill: #F6F1E8; }
       .body { font: 400 21px 'Arial', sans-serif; line-height: 1.5; fill: #E9E5DD; }
       .small { font: 400 16px 'Arial', sans-serif; fill: #C8C2B7; }
+      .aboutHeading { font: 700 52px 'Arial', sans-serif; fill: #F6F1E8; }
+      .aboutBody { font: 400 24px 'Arial', sans-serif; fill: #F6F1E8; }
       .cardTitle { font: 700 24px 'Arial', sans-serif; fill: #F6F1E8; }
       .cardText { font: 400 16px 'Arial', sans-serif; fill: #D8D2C6; }
       .buttonText { font: 700 16px 'Arial', sans-serif; letter-spacing: 1.4px; fill: #111111; }
       .buttonGhost { font: 700 16px 'Arial', sans-serif; letter-spacing: 1.4px; fill: #F6F1E8; }
       .label { font: 700 13px 'Arial', sans-serif; letter-spacing: 2px; text-transform: uppercase; fill: #D0A24A; }
+      .statValue { font: 700 36px 'Arial', sans-serif; fill: #D0A24A; }
+      .statLabel { font: 700 16px 'Arial', sans-serif; fill: #F6F1E8; }
+      .statNote { font: 400 14px 'Arial', sans-serif; fill: #D8D2C6; }
       .wire { stroke: #D0A24A; stroke-opacity: 0.55; stroke-width: 2; stroke-dasharray: 10 10; }
     </style>
   </defs>
@@ -80,35 +88,27 @@
 
   <rect x="40" y="1040" width="1360" height="780" rx="30" fill="url(#sectionDark)"/>
   <text x="100" y="1130" class="eyebrow">About</text>
-  <text x="100" y="1190" class="sectionTitle">Apresentacao com carrossel</text>
-  <text x="100" y="1250" class="body">Uma secao para contar sua historia, autoridade e forma de trabalho.</text>
-  <text x="100" y="1285" class="body">Ao lado, um carrossel com 3 blocos: perfil, metodo e resultados.</text>
+  <text x="100" y="1210" class="aboutHeading">Quem Somos</text>
+  <text x="100" y="1300" class="aboutBody">Na Fergro Marketing, nao oferecemos apenas</text>
+  <text x="100" y="1342" class="aboutBody">servicos: entregamos crescimento com direcao.</text>
+  <text x="100" y="1402" class="aboutBody">Combinamos estrategia, dados e execucao</text>
+  <text x="100" y="1444" class="aboutBody">para transformar a forma como sua empresa</text>
+  <text x="100" y="1486" class="aboutBody">adquire, converte e retem clientes.</text>
+  <text x="100" y="1560" class="small">Presenca ativa na America do Norte, America do Sul e Europa.</text>
 
-  <rect x="100" y="1360" width="500" height="340" rx="24" fill="#141414" stroke="#7B5A28"/>
-  <text x="140" y="1425" class="label">Texto institucional</text>
-  <text x="140" y="1488" class="cardTitle">Alvaro Luiz Ferreira Filho</text>
-  <text x="140" y="1532" class="cardText">Gestor de Marketing, analista de dados, estrategista de planejamento,</text>
-  <text x="140" y="1560" class="cardText">web designer e assistente virtual para empresas.</text>
-  <text x="140" y="1616" class="cardText">Foco em criar sistemas, ferramentas, automacoes e experiencias</text>
-  <text x="140" y="1644" class="cardText">digitais com inteligencia artificial para resolver necessidades reais.</text>
+  <circle cx="1030" cy="1430" r="275" fill="#D0A24A" fill-opacity="0.05"/>
+  <circle cx="1115" cy="1510" r="180" fill="#FFFFFF" fill-opacity="0.03"/>
+  <circle cx="1030" cy="1430" r="240" fill="#08111D" stroke="#7B5A28" stroke-width="1.4"/>
+  <image href="globo-clientes.png" x="800" y="1200" width="460" height="460" preserveAspectRatio="xMidYMid slice" clip-path="url(#aboutGlobeClip)"/>
 
-  <rect x="680" y="1320" width="620" height="420" rx="28" fill="#0F1620" stroke="#D0A24A" stroke-opacity="0.6"/>
-  <text x="730" y="1385" class="label">Carousel cards</text>
-  <rect x="730" y="1425" width="160" height="240" rx="20" fill="#1A2230"/>
-  <rect x="910" y="1425" width="160" height="240" rx="20" fill="#2A201A"/>
-  <rect x="1090" y="1425" width="160" height="240" rx="20" fill="#171717"/>
-  <text x="810" y="1485" class="cardTitle" text-anchor="middle">Perfil</text>
-  <text x="990" y="1485" class="cardTitle" text-anchor="middle">Metodo</text>
-  <text x="1170" y="1485" class="cardTitle" text-anchor="middle">Resultados</text>
-  <text x="810" y="1535" class="cardText" text-anchor="middle">Visao estrategica</text>
-  <text x="990" y="1535" class="cardText" text-anchor="middle">Planejamento + execucao</text>
-  <text x="1170" y="1535" class="cardText" text-anchor="middle">Crescimento orientado</text>
-  <text x="810" y="1563" class="cardText" text-anchor="middle">multidisciplinar</text>
-  <text x="990" y="1563" class="cardText" text-anchor="middle">com dados e automacao</text>
-  <text x="1170" y="1563" class="cardText" text-anchor="middle">por processos</text>
-  <circle cx="935" cy="1698" r="6" fill="#D0A24A"/>
-  <circle cx="965" cy="1698" r="6" fill="#5B6471"/>
-  <circle cx="995" cy="1698" r="6" fill="#5B6471"/>
+  <rect x="860" y="1312" width="340" height="270" rx="135" fill="#132540" fill-opacity="0.84" stroke="#4F678A" stroke-opacity="0.65" filter="url(#shadow)"/>
+  <text x="1030" y="1390" class="statValue" text-anchor="middle">50+</text>
+  <text x="1030" y="1424" class="statLabel" text-anchor="middle">clientes em 3 continentes</text>
+  <text x="1030" y="1450" class="statNote" text-anchor="middle">America do Norte,</text>
+  <text x="1030" y="1472" class="statNote" text-anchor="middle">America do Sul e Europa</text>
+  <line x1="930" y1="1488" x2="1130" y2="1488" class="wire"/>
+  <text x="1030" y="1540" class="statValue" text-anchor="middle">+200M€</text>
+  <text x="1030" y="1574" class="statLabel" text-anchor="middle">gerenciados todos os meses</text>
 
   <rect x="40" y="1860" width="1360" height="760" rx="30" fill="url(#sectionBlue)"/>
   <text x="100" y="1950" class="eyebrow">Services</text>

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from budget_automation.io import load_accounts
 
-HEADERS = ["account_key", "account_cid", "account_name", "report_tab", "lookback_window", "report_last_run", "campaign_name", "budget", "status", "status_reason", "cost", "conversions", "conv_value", "daily_avg_spend", "campaign_status"]
+HEADERS = ["account_key", "account_cid", "account_name", "report_tab", "lookback_window", "report_last_run", "campaign_name", "budget", "status", "status_reason", "cost", "clicks", "conversions", "conv_value", "daily_avg_spend", "campaign_status"]
 
 
 def money(value: str) -> str:
@@ -45,7 +45,7 @@ def main() -> None:
             status = (row.get("Status") or "ENABLED").strip()
             output.append({"account_key": account.account_key, "account_cid": account.account_cid, "account_name": account.account_name,
                 "report_tab": tab, "lookback_window": window, "report_last_run": args.last_run, "campaign_name": campaign, "budget": "0",
-                "status": status, "status_reason": "", "cost": money(row.get("Cost", "0")), "conversions": money(row.get("Conversions", "0")),
+                "status": status, "status_reason": "", "cost": money(row.get("Cost", "0")), "clicks": money(row.get("Clicks", "0")), "conversions": money(row.get("Conversions", "0")),
                 "conv_value": money(row.get("Value", "0")), "daily_avg_spend": "", "campaign_status": status})
     destination = Path(args.output); destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", newline="", encoding="utf-8") as handle:

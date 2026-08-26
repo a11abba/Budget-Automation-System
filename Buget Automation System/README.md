@@ -16,7 +16,7 @@ O arquivo final é `.xlsx`, não `.xlsm`: a automação fica em Python/JavaScrip
 
 ## Regras oficiais
 
-1. `Budget Weight` é a distribuição direta pelo KPI selecionado em cada conta.
+1. `Budget Weight` é a distribuição direta pelo KPI selecionado em cada conta (`conversions`, `conv_value` ou `clicks`).
 2. `Manual Budget Weight` é um overwrite secundário, aceito apenas quando a conta totaliza 100%.
 3. Toda campanha ativa recebe no mínimo US$ 1 em `Final Budget` e `Daily Budget`.
 4. O orçamento final reconcilia separadamente por conta.

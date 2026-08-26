@@ -18,7 +18,8 @@ var IMPORT_HEADERS = [
   'Status reasons',
   'Cost',
   'Value',
-  'Conversions'
+  'Conversions',
+  'Clicks'
 ];
 
 var IMPORT_SHEETS = [
@@ -64,8 +65,8 @@ function ensureImportSheets_(ss) {
       sheet = ss.insertSheet(IMPORT_SHEETS[i]);
     }
 
-    if (sheet.getMaxColumns() < 12) {
-      sheet.insertColumnsAfter(sheet.getMaxColumns(), 12 - sheet.getMaxColumns());
+    if (sheet.getMaxColumns() < IMPORT_HEADERS.length) {
+      sheet.insertColumnsAfter(sheet.getMaxColumns(), IMPORT_HEADERS.length - sheet.getMaxColumns());
     }
 
     if (sheet.getMaxRows() < 1000) {
@@ -80,6 +81,7 @@ function ensureImportSheets_(ss) {
     sheet.getRange('E12:E').setNumberFormat('$#,##0.00');
     sheet.getRange('J12:K').setNumberFormat('$#,##0.00');
     sheet.getRange('L12:L').setNumberFormat('0.00');
+    sheet.getRange('M12:M').setNumberFormat('0');
 
     if (sheet.getFilter()) {
       sheet.getFilter().remove();
@@ -131,20 +133,22 @@ function setupManualInput_(ss, savedInputs) {
     'PROMO ACTIVE?',
     'Daily Budget'
   ]]);
-  sheet.getRange('G16').setFormula('=IF($G$6="Conversion Value","Conversion Value","Conversions")');
+  sheet.getRange('G16').setFormula('=IF($G$6="Clicks","Clicks",IF($G$6="Conversion Value","Conversion Value","Conversions"))');
 
   setManualInputSourceFormulas_(sheet, savedInputs.calcSuggestedFormula);
   SpreadsheetApp.flush();
   restoreManualInputs_(sheet, savedInputs, windowOptions);
 
+  var lastImportDates = sheet.getRange('O8:O11').getDisplayValues();
   sheet.getRange('M7:P12').clearContent().clearNote();
   sheet.getRange('M7:P11').setValues([
     ['Report tab', 'Source', 'Last run', 'KPI Window Weight'],
-    ['Current month', 'Month Costs', '=TEXT(TODAY(),"yyyy-mm-dd")', 0.4],
-    ['30 days', 'Sheet KPI Table - 30 Days', '=TEXT(TODAY(),"yyyy-mm-dd")', 0.3],
-    ['60 days', 'Sheet KPI Table - 60 Days', '=TEXT(TODAY(),"yyyy-mm-dd")', 0.2],
-    ['90 days', 'Sheet KPI Table - 90 Days', '=TEXT(TODAY(),"yyyy-mm-dd")', 0.1]
+    ['Current month', 'Month Costs', lastImportDates[0][0], 0.4],
+    ['30 days', 'Sheet KPI Table - 30 Days', lastImportDates[1][0], 0.3],
+    ['60 days', 'Sheet KPI Table - 60 Days', lastImportDates[2][0], 0.2],
+    ['90 days', 'Sheet KPI Table - 90 Days', lastImportDates[3][0], 0.1]
   ]);
+  sheet.getRange('O8:O11').setNote('Last successful import date. Updated by the Google Ads Manager Script only after all four report tabs are written successfully.');
   var selectedPeriodRule = SpreadsheetApp.newDataValidation()
     .requireValueInList(['monthly', '30 days', '60 days', '90 days'], true)
     .setAllowInvalid(false)
@@ -331,7 +335,7 @@ function setupInstructionsAndAccess_(ss) {
 }
 
 function setupMainKpiSelector_(sheet) {
-  var mainKpiOptions = ['Conversions', 'Conversion Value'];
+  var mainKpiOptions = ['Conversions', 'Conversion Value', 'Clicks'];
   var selectedMainKpi = String(sheet.getRange('G6').getDisplayValue() || '').trim();
   if (selectedMainKpi === 'Conv. Value') {
     selectedMainKpi = 'Conversion Value';
@@ -343,7 +347,7 @@ function setupMainKpiSelector_(sheet) {
   var mainKpiRule = SpreadsheetApp.newDataValidation()
     .requireValueInList(mainKpiOptions, true)
     .setAllowInvalid(false)
-    .setHelpText('Choose the primary account conversion metric shown in column G and used to calculate Budget Weight.')
+    .setHelpText('Choose the primary account KPI shown in column G and used to calculate Budget Weight.')
     .build();
 
   sheet.getRange('F6')
@@ -352,7 +356,7 @@ function setupMainKpiSelector_(sheet) {
   sheet.getRange('G6')
     .setValue(selectedMainKpi)
     .setDataValidation(mainKpiRule)
-    .setNote('Conversions uses the primary conversion count. Conversion Value uses the primary conversion value imported from Google Ads.');
+    .setNote('Conversions uses conversion count. Conversion Value uses imported conversion value. Clicks uses traffic volume imported from Google Ads.');
 
   sheet.getRange('F11:G11')
     .clearContent()
@@ -637,6 +641,14 @@ function setupCalc_(ss) {
     sheet.getRange('D2:D985'),
     SpreadsheetApp.AutoFillSeries.DEFAULT_SERIES
   );
+
+  sheet.getRange('R1').setValue('Clicks');
+  var clicksRange = sheet.getRange('R2');
+  clicksRange.setFormula('=IF($C2="","",IFERROR(INDEX(FILTER(Database_V2!$M$2:$M,Database_V2!$F$2:$F=$C2,Database_V2!$D$2:$D=$D2),1),0))');
+  clicksRange.autoFill(
+    sheet.getRange('R2:R985'),
+    SpreadsheetApp.AutoFillSeries.DEFAULT_SERIES
+  );
 }
 
 function setupDatabase_(ss) {
@@ -658,6 +670,7 @@ function setupDatabase_(ss) {
     'cost',
     'conversions',
     'conv_value',
+    'clicks',
     'daily_avg_spend',
     'campaign_status'
   ];
@@ -683,7 +696,7 @@ function budgetWeightFormula_() {
 }
 
 function mainKpiValuesFormula_() {
-  return '=ARRAYFORMULA(IF(\'Calc_V2\'!$C$2:$C$985="","",IF($G$6="Conversion Value",\'Calc_V2\'!$Q$2:$Q$985,\'Calc_V2\'!$H$2:$H$985)))';
+  return '=ARRAYFORMULA(IF(\'Calc_V2\'!$C$2:$C$985="","",IF($G$6="Clicks",\'Calc_V2\'!$R$2:$R$985,IF($G$6="Conversion Value",\'Calc_V2\'!$Q$2:$Q$985,\'Calc_V2\'!$H$2:$H$985))))';
 }
 
 function finalBudgetFormula_() {
@@ -709,21 +722,21 @@ function dailyBudgetFormula_() {
 
 function databaseFormula_() {
   var blocks = [
-    ["Month Costs", "Current month"],
-    ["Sheet KPI Table - 30 Days", "30 days"],
-    ["Sheet KPI Table - 60 Days", "60 days"],
-    ["Sheet KPI Table - 90 Days", "90 days"]
+    ["Month Costs", "Current month", "$O$8"],
+    ["Sheet KPI Table - 30 Days", "30 days", "$O$9"],
+    ["Sheet KPI Table - 60 Days", "60 days", "$O$10"],
+    ["Sheet KPI Table - 90 Days", "90 days", "$O$11"]
   ];
 
   var formulas = [];
   for (var i = 0; i < blocks.length; i++) {
-    formulas.push(databaseBlock_(blocks[i][0], blocks[i][1]));
+    formulas.push(databaseBlock_(blocks[i][0], blocks[i][1], blocks[i][2]));
   }
 
   return '=IFERROR(QUERY(VSTACK(' + formulas.join(',') + '),"SELECT * WHERE Col6 IS NOT NULL AND Col6 <> \'\'",0),"Sem Dados")';
 }
 
-function databaseBlock_(sheetName, windowName) {
+function databaseBlock_(sheetName, windowName, lastRunCell) {
   var quoted = "'" + sheetName.replace(/'/g, "''") + "'";
   return 'IFERROR(LET(' +
     'campaigns,' + quoted + '!B12:B1000,' +
@@ -734,15 +747,16 @@ function databaseBlock_(sheetName, windowName) {
     'cost,' + quoted + '!J12:J1000,' +
     'conv_value,' + quoted + '!K12:K1000,' +
     'conversions,' + quoted + '!L12:L1000,' +
+    'clicks,' + quoted + '!M12:M1000,' +
     'account,Settings_V2!$A$15,' +
     'account_name,Settings_V2!$B$15,' +
-    'updated,TEXT(TODAY(),"yyyy-mm-dd"),' +
+    "updated,TEXT('Manual Input'!" + lastRunCell + ',"yyyy-mm-dd"),' +
     'FILTER(HSTACK(' +
     'IF(campaigns<>"",account,""),' +
     'IF(campaigns<>"",account_name,""),' +
     'IF(campaigns<>"","' + sheetName + '",""),' +
     'IF(campaigns<>"","' + windowName + '",""),' +
     'IF(campaigns<>"",updated,""),' +
-    'campaigns,budget,IF(status<>"",status,campaign_status),status_reason,cost,conversions,conv_value,IF(campaigns<>"","",""),campaign_status),' +
-    'campaigns<>"")),{"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,""})';
+    'campaigns,budget,IF(status<>"",status,campaign_status),status_reason,cost,conversions,conv_value,clicks,IF(campaigns<>"","",""),campaign_status),' +
+    'campaigns<>"")),{"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,"" ,""})';
 }

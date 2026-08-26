@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 from budget_automation.engine import run_model
@@ -44,6 +45,15 @@ class BudgetEngineTests(unittest.TestCase):
 
     def test_invalid_partial_manual_weights_do_not_replace_automatic_weights(self) -> None:
         self.assertTrue(all(abs(row.effective_weight - row.budget_weight) < 1e-9 for row in self.rows))
+
+    def test_clicks_can_drive_kpi_weight(self) -> None:
+        source_account = next(item for item in self.accounts if item.account_key == self.metrics[0].account_key)
+        account = replace(source_account, main_kpi="clicks")
+        metrics = [replace(row, clicks=float(index + 1)) for index, row in enumerate(self.metrics) if row.account_key == account.account_key]
+        rows = run_model(self.config, [account], metrics, self.overrides)
+        self.assertTrue(rows)
+        self.assertTrue(all(row.kpi_value == row.clicks for row in rows))
+        self.assertEqual(max(rows, key=lambda row: row.clicks).budget_weight, max(row.budget_weight for row in rows))
 
     def test_platform_split_is_inactive(self) -> None:
         self.assertFalse(self.config["platform_split"]["enabled"])

@@ -1,0 +1,8 @@
+# This Git repository is anchored at the CODEX workspace root, but new files
+# should belong to the Budget Automation project only. Existing tracked files
+# in the repository are unaffected by these rules.
+/*
+!/.gitattributes
+!/.gitignore
+!/Buget Automation System/
+
