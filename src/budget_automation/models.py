@@ -67,6 +67,8 @@ class Recommendation:
     conv_value: float
     cpa: float | None
     kpi_value: float
+    campaign_status: str = ""
+    allocation_eligible: bool = False
     budget_weight: float = 0.0
     manual_budget_weight: float | None = None
     effective_weight: float = 0.0

@@ -46,8 +46,11 @@ def run_model(config: dict, accounts: list[Account], metrics: list[Metric], over
     stale_days = int(model_config.get("stale_threshold_days", 14))
     minimum_conversions = float(model_config.get("minimum_conversions", 1))
     by_account_campaign: dict[tuple[str, str], dict[str, Metric]] = defaultdict(dict)
+    # Keep every current campaign in the reporting population.  Status controls
+    # allocation, not visibility: paused campaigns must remain in the dashboard
+    # with their historical metrics, but receive no recommended budget.
     for metric in metrics:
-        if _enabled(metric): by_account_campaign[(metric.account_key, metric.campaign_name)][metric.lookback_window] = metric
+        by_account_campaign[(metric.account_key, metric.campaign_name)][metric.lookback_window] = metric
     override_map = {(item.account_key, item.campaign_name): item for item in overrides}
     recommendations: list[Recommendation] = []
 
@@ -60,6 +63,7 @@ def run_model(config: dict, accounts: list[Account], metrics: list[Metric], over
             override = override_map.get(key, Override(key[0], key[1]))
             chosen, effective_window, used_fallback = _choose_metric(windows, override.selected_window, fallback_order)
             current = windows.get("Current month", chosen)
+            allocation_eligible = _enabled(current)
             diagnostics: list[str] = []
             if "Current month" not in windows: diagnostics.append("missing current month")
             if used_fallback: diagnostics.append(f"window fallback: {effective_window}")
@@ -73,22 +77,26 @@ def run_model(config: dict, accounts: list[Account], metrics: list[Metric], over
                 selected_window=override.selected_window, effective_window=effective_window, current_budget=current.budget, spend=chosen.cost,
                 conversions=chosen.conversions, conv_value=chosen.conv_value, cpa=(chosen.cost / chosen.conversions) if chosen.conversions > 0 else None,
                 kpi_value=kpi_value, manual_budget_weight=override.manual_budget_weight, promo_multiplier=override.promo_multiplier,
-                promo_active=override.promo_active, notes=override.notes, diagnostics=diagnostics,
+                promo_active=override.promo_active, notes=override.notes, campaign_status=current.campaign_status or current.status,
+                allocation_eligible=allocation_eligible, diagnostics=diagnostics,
             ))
         if not account_rows: continue
 
         total_budget = account.monthly_budget + account.additional_budget
-        minimum, count = account.minimum_campaign_budget, len(account_rows)
+        eligible_rows = [row for row in account_rows if row.allocation_eligible]
+        minimum, count = account.minimum_campaign_budget, len(eligible_rows)
         remaining_days = _remaining_days(as_of, account.days_mode)
         current_month_spend = sum(w["Current month"].cost for key, w in by_account_campaign.items() if key[0] == account.account_key and "Current month" in w)
-        kpi_total = sum(max(0.0, row.kpi_value) for row in account_rows)
-        for row in account_rows: row.budget_weight = max(0.0, row.kpi_value) / kpi_total if kpi_total > 0 else 1.0 / count
-        manual_total = sum(row.manual_budget_weight or 0.0 for row in account_rows)
-        manual_is_valid = isclose(manual_total, float(model_config.get("manual_override_total", 1.0)), abs_tol=1e-6)
-        for row in account_rows: row.effective_weight = (row.manual_budget_weight or 0.0) if manual_is_valid else row.budget_weight
-        effective_total = sum(row.effective_weight for row in account_rows)
-        distributable = max(0.0, total_budget - count * minimum)
+        kpi_total = sum(max(0.0, row.kpi_value) for row in eligible_rows)
         for row in account_rows:
+            row.budget_weight = (max(0.0, row.kpi_value) / kpi_total if kpi_total > 0 else 1.0 / count) if row.allocation_eligible and count else 0.0
+        manual_total = sum(row.manual_budget_weight or 0.0 for row in eligible_rows)
+        manual_is_valid = isclose(manual_total, float(model_config.get("manual_override_total", 1.0)), abs_tol=1e-6)
+        for row in account_rows:
+            row.effective_weight = ((row.manual_budget_weight or 0.0) if manual_is_valid else row.budget_weight) if row.allocation_eligible else 0.0
+        effective_total = sum(row.effective_weight for row in eligible_rows)
+        distributable = max(0.0, total_budget - count * minimum)
+        for row in eligible_rows:
             normalized = row.effective_weight / effective_total if effective_total > 0 else 1.0 / count
             row.final_budget = minimum + distributable * normalized if total_budget >= count * minimum else total_budget / count
 
@@ -96,7 +104,7 @@ def run_model(config: dict, accounts: list[Account], metrics: list[Metric], over
         extra_pool = max(0.0, remaining_budget - count * minimum * remaining_days)
         promo_days_setting = int(calendar_config.get("promo_days_remaining", 0))
         raw_extras: list[float] = []
-        for row in account_rows:
+        for row in eligible_rows:
             multiplier = row.promo_multiplier if row.promo_active and row.promo_multiplier and row.promo_multiplier > 0 else 1.0
             promo_days = min(remaining_days, max(0, promo_days_setting)) if row.promo_active else 0
             equivalent_days = remaining_days + promo_days * (multiplier - 1)
@@ -104,7 +112,7 @@ def run_model(config: dict, accounts: list[Account], metrics: list[Metric], over
             raw_extras.append((extra_pool * row.effective_weight / max(1, remaining_days)) * pacing * multiplier)
         raw_total, extra_cap = sum(raw_extras), max(0.0, remaining_budget - count * minimum)
         scale = min(1.0, extra_cap / raw_total) if raw_total > 0 else 0.0
-        for row, extra in zip(account_rows, raw_extras):
+        for row, extra in zip(eligible_rows, raw_extras):
             row.daily_budget = minimum + extra * scale
             if remaining_budget < count * minimum: row.diagnostics.append("remaining budget below active-campaign minimum")
         recommendations.extend(account_rows)
